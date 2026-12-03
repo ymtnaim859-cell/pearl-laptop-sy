@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مركز اللؤلؤة للابتوبات | PEARL Laptop - السويداء</title>
+<meta name="description" content="مركز اللؤلؤة للابتوبات في السويداء: بيع وصيانة أجهزة اللابتوب والإكسسوارات. your laptop... our care">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+
+<header id="header">
+  <nav class="container nav" aria-label="القائمة الرئيسية">
+    <a href="#home" class="brand">
+      <img class="brand-logo" src="logo.png" alt="شعار مركز اللؤلؤة للابتوبات">
+      <span><b>PEARL <i>laptop</i></b><small>مركز اللؤلؤة للابتوبات</small></span>
+    </a>
+    <ul class="links" id="links">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#laptops">اللابتوبات</a></li>
+      <li><a href="#accessories">الإكسسوارات</a></li>
+      <li><a href="#services">الصيانة</a></li>
+      <li><a href="#contact">اتصل بنا</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="dropdown" id="dropdown">
+        <button class="btn btn-red" id="dropBtn" aria-expanded="false" aria-controls="contactMenu">
+          تواصل
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 9 7 7 7-7"/></svg>
+        </button>
+        <div class="menu" id="contactMenu">
+          <a data-wa="مرحباً مركز اللؤلؤة، لدي استفسار." href="#"><svg><use href="#i-wa"/></svg> مراسلة عبر واتساب</a>
+          <a data-fb href="#"><svg><use href="#i-fb"/></svg> فيسبوك</a>
+          <a data-tel href="#"><svg><use href="#i-phone"/></svg> اتصال هاتفي</a>
+          <a data-map href="#"><svg><use href="#i-pin"/></svg> موقعنا على الخريطة</a>
+          <button type="button" id="copyAddr"><svg><use href="#i-copy"/></svg> <span>نسخ العنوان</span></button>
+        </div>
+      </div>
+      <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="links"><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="badge">📍 السويداء - الشارع المحوري</span>
+          <h1>مركز <span class="red-text">اللؤلؤة</span><br>للابتوبات</h1>
+          <p class="lead">بيع وصيانة أجهزة اللابتوب والإكسسوارات. اختر جهازك، اطّلع على مواصفاته، واسأل عن سعره عبر واتساب بضغطة واحدة.</p>
+          <div class="cta">
+            <a class="btn btn-red" href="#laptops">تصفّح الأجهزة</a>
+            <a class="btn btn-outline" href="#services">اطلب صيانة</a>
+          </div>
+        </div>
+        <div class="logo-stage">
+          <div class="logo-wrap">
+            <span class="ring" aria-hidden="true"></span>
+            <span class="ring2" aria-hidden="true"></span>
+            <img class="logo-img" src="logo.png" alt="PEARL laptop - your laptop... our care">
+            <div class="logo-fallback" aria-hidden="true">PEARL</div>
+          </div>
+          <p class="slogan">your laptop<i>...</i>our care</p>
+        </div>
+      </div>
+      <div class="features">
+        <div class="feature"><i>💻</i><div><b>أجهزة لكل استخدام</b><span>للدراسة والعمل والتصميم والألعاب</span></div></div>
+        <div class="feature"><i>🛠️</i><div><b>صيانة وترقية</b><span>هاردوير وسوفتوير</span></div></div>
+        <div class="feature"><i>🎒</i><div><b>إكسسوارات</b><span>حقائب وشواحن وماوسات وفلاشات</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="laptops" class="alt">
+    <div class="container">
+      <div class="head">
+        <h2>أجهزة <span class="red-text">مميزة</span></h2>
+        <p>اضغط على أي جهاز لعرض مواصفاته الكاملة</p>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="more">
+        <a class="btn btn-red btn-lg" href="all-laptops.html">عرض جميع الأجهزة (View All)</a>
+      </div>
+      <p class="disclaimer">المواصفات والملحقات قد تختلف حسب القطعة المتوفرة، يرجى التأكد عند الطلب.</p>
+    </div>
+  </section>
+
+  <section id="accessories">
+    <div class="container">
+      <div class="head">
+        <h2>قسم <span class="red-text">الإكسسوارات</span></h2>
+        <p>كل ما يكمّل جهازك</p>
+      </div>
+      <div class="items" id="accList"></div>
+    </div>
+  </section>
+
+  <section id="services" class="alt">
+    <div class="container">
+      <div class="head">
+        <h2>خدمات <span class="red-text">الصيانة</span></h2>
+        <p>اضغط على الخدمة لإرسال طلبك مباشرة عبر واتساب</p>
+      </div>
+      <div class="services" id="srvList"></div>
+      <div class="form-box" id="request">
+        <div>
+          <h3>طلب صيانة سريع</h3>
+          <p>املأ البيانات وسيفتح واتساب برسالة جاهزة تتضمن تفاصيل العطل.</p>
+        </div>
+        <form id="form">
+          <label>الاسم<input name="name" required autocomplete="name" placeholder="اسمك الكريم"></label>
+          <label>نوع الجهاز<input name="device" required placeholder="مثال: HP ProBook 450"></label>
+          <label class="full">الخدمة المطلوبة<select name="service" id="srvSelect"></select></label>
+          <label class="full">وصف المشكلة<textarea name="issue" required placeholder="اشرح العطل باختصار..."></textarea></label>
+          <button class="btn btn-wa" type="submit"><svg><use href="#i-wa"/></svg> إرسال الطلب عبر واتساب</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="head">
+        <h2>تفضّل <span class="red-text">بزيارتنا</span></h2>
+      </div>
+      <div class="contact">
+        <div class="box">
+          <h3>📍 العنوان</h3>
+          <p data-address></p>
+          <a class="btn btn-outline" data-map href="#"><svg><use href="#i-pin"/></svg> افتح الخريطة</a>
+        </div>
+        <div class="box">
+          <h3>💬 تواصل معنا</h3>
+          <p>هاتف وواتساب: <b class="en" data-phone></b></p>
+          <div class="cta">
+            <a class="btn btn-wa" data-wa="مرحباً مركز اللؤلؤة، لدي استفسار." href="#"><svg><use href="#i-wa"/></svg> واتساب</a>
+            <a class="btn btn-fb" data-fb href="#"><svg><use href="#i-fb"/></svg> فيسبوك</a>
+            <a class="btn btn-outline" data-tel href="#"><svg><use href="#i-phone"/></svg> اتصال</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p class="slogan">your laptop<i>...</i>our care</p>
+    <p><b>مركز اللؤلؤة للابتوبات - PEARL Laptop</b></p>
+    <p data-address></p>
+    <p><a data-fb href="#">فيسبوك</a> · <a data-tel href="#"><span class="en" data-phone></span></a></p>
+    <p>© <span data-year></span> جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="العودة للأعلى">↑</button>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="modal">
+    <button class="close" id="close" aria-label="إغلاق">×</button>
+    <div class="modal-grid">
+      <div class="modal-side">
+        <div class="thumb" id="mThumb"></div>
+        <h3 id="mTitle" class="red-text"></h3>
+        <p class="summary" id="mSummary"></p>
+        <a class="btn btn-wa" id="mWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> اسأل عن السعر عبر واتساب</a>
+        <a class="btn btn-outline" data-fb href="#"><svg><use href="#i-fb"/></svg> فيسبوك</a>
+      </div>
+      <div class="modal-info">
+        <dl id="mSpecs"></dl>
+        <p class="note" id="mNote" hidden></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
