@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جميع الأجهزة | مركز اللؤلؤة للابتوبات - PEARL Laptop</title>
+<meta name="description" content="جميع أجهزة اللابتوب المتوفرة في مركز اللؤلؤة للابتوبات - السويداء: ألعاب، تصميم ومونتاج، دراسة وأعمال.">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="all">
+
+<header id="header">
+  <nav class="container nav" aria-label="القائمة الرئيسية">
+    <a href="index.html" class="brand">
+      <img class="brand-logo" src="logo.png" alt="شعار مركز اللؤلؤة للابتوبات">
+      <span><b>PEARL <i>laptop</i></b><small>مركز اللؤلؤة للابتوبات</small></span>
+    </a>
+    <ul class="links" id="links">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="all-laptops.html" class="active">اللابتوبات</a></li>
+      <li><a href="index.html#accessories">الإكسسوارات</a></li>
+      <li><a href="index.html#services">الصيانة</a></li>
+      <li><a href="index.html#contact">اتصل بنا</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="dropdown" id="dropdown">
+        <button class="btn btn-red" id="dropBtn" aria-expanded="false" aria-controls="contactMenu">
+          تواصل
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 9 7 7 7-7"/></svg>
+        </button>
+        <div class="menu" id="contactMenu">
+          <a data-wa="مرحباً مركز اللؤلؤة، لدي استفسار." href="#"><svg><use href="#i-wa"/></svg> مراسلة عبر واتساب</a>
+          <a data-fb href="#"><svg><use href="#i-fb"/></svg> فيسبوك</a>
+          <a data-tel href="#"><svg><use href="#i-phone"/></svg> اتصال هاتفي</a>
+          <a data-map href="#"><svg><use href="#i-pin"/></svg> موقعنا على الخريطة</a>
+          <button type="button" id="copyAddr"><svg><use href="#i-copy"/></svg> <span>نسخ العنوان</span></button>
+        </div>
+      </div>
+      <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="links"><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="page-hero">
+    <div class="container">
+      <h1>جميع <span class="red-text">الأجهزة</span></h1>
+      <p>تصفّح كل لابتوبات المحل، وفلتر حسب الاستخدام</p>
+      <a class="btn btn-outline back" href="index.html">→ العودة للصفحة الرئيسية</a>
+    </div>
+  </div>
+
+  <div class="page-body">
+    <div class="container">
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="تصنيف الأجهزة"></div>
+        <input class="search" id="search" type="search" placeholder="🔍 ابحث: Dell, i7, RTX..." aria-label="بحث في الأجهزة">
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>لا توجد نتائج مطابقة. جرّب كلمة أخرى أو راسلنا عبر واتساب.</p>
+      <p class="disclaimer">المواصفات والملحقات قد تختلف حسب القطعة المتوفرة، يرجى التأكد عند الطلب.</p>
+      <div class="more">
+        <a class="btn btn-outline btn-lg" href="index.html">→ العودة للصفحة الرئيسية</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p class="slogan">your laptop<i>...</i>our care</p>
+    <p><b>مركز اللؤلؤة للابتوبات - PEARL Laptop</b></p>
+    <p data-address></p>
+    <p><a data-fb href="#">فيسبوك</a> · <a data-tel href="#"><span class="en" data-phone></span></a></p>
+    <p>© <span data-year></span> جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="العودة للأعلى">↑</button>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="modal">
+    <button class="close" id="close" aria-label="إغلاق">×</button>
+    <div class="modal-grid">
+      <div class="modal-side">
+        <div class="thumb" id="mThumb"></div>
+        <h3 id="mTitle" class="red-text"></h3>
+        <p class="summary" id="mSummary"></p>
+        <a class="btn btn-wa" id="mWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> اسأل عن السعر عبر واتساب</a>
+        <a class="btn btn-outline" data-fb href="#"><svg><use href="#i-fb"/></svg> فيسبوك</a>
+      </div>
+      <div class="modal-info">
+        <dl id="mSpecs"></dl>
+        <p class="note" id="mNote" hidden></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
