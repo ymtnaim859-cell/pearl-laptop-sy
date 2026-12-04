@@ -92,6 +92,27 @@ const ACCESSORIES = [
     icon:'<rect x="7" y="9" width="10" height="12" rx="2"/><path d="M9 9V3h6v6M11 6h.01M13 6h.01"/>' }
 ];
 
+/* ---------- عروض الكريسماس والأعياد ----------
+   base: اسم جهاز موجود في LAPTOPS تماماً (تؤخذ منه المواصفات)
+   oldPrice / newPrice: الأسعار (أرقام) - الأسعار هنا أمثلة، عدّلها
+   badge: الشارة الذهبية على البطاقة | gift: الهدية (تُضاف إلى الملحقات) */
+const OFFER_CURRENCY = "$";
+const OFFERS = [
+  { base:"Lenovo ThinkPad T480", oldPrice:320, newPrice:270,
+    badge:"خصم خاص + حقيبة وماوس هدية", gift:"حقيبة وماوس هدية" },
+  { base:"ASUS TUF Gaming F15", oldPrice:850, newPrice:760,
+    badge:"خصم العيد + ماوس ألعاب هدية", gift:"ماوس ألعاب هدية" },
+  { base:"Dell XPS 15 9570", oldPrice:620, newPrice:540,
+    badge:"خصم خاص + حقيبة وماوس هدية", gift:"حقيبة وماوس هدية" }
+].map(o => {
+  const b = LAPTOPS.find(l => l.name === o.base) ||
+    { name:o.base, category:"study", image:"", summary:"", cpu:"-", ram:"-", storage:"-", gpu:"-", screen:"-", condition:"-", extras:"" };
+  return { ...b, ...o,
+    title: `عرض الكريسماس - ${b.name}`,
+    extras: [b.extras, o.gift].filter(Boolean).join(" + "),
+    note: "عرض لفترة محدودة وحتى نفاد الكمية. الأسعار قابلة للتأكيد عبر واتساب." };
+});
+
 // احذف أي خدمة لا يقدمها المركز أو أضف غيرها
 const SERVICES = [
   { icon:"🔍", name:"فحص وتشخيص الأعطال", desc:"تحديد سبب المشكلة قبل البدء بالإصلاح." },
@@ -109,6 +130,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const waLink = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
 const priceMsg = name => `مرحباً مركز اللؤلؤة، أود السؤال عن سعر اللابتوب: ${name}\nهل هو متوفر حالياً؟`;
 const waIcon = '<svg><use href="#i-wa"/></svg>';
+const money = n => `<bdi class="en">${n}${OFFER_CURRENCY}</bdi>`;
+const offPct = o => Math.round((1 - o.newPrice / o.oldPrice) * 100);
+const offerMsg = o => `مرحباً مركز اللؤلؤة، أريد الاستفادة من ${o.title}\nالسعر بعد الخصم: ${o.newPrice}${OFFER_CURRENCY} (بدل ${o.oldPrice}${OFFER_CURRENCY})\n${o.gift ? "مع " + o.gift + "\n" : ""}هل العرض ما زال متوفراً؟`;
+const msgFor = (l, kind) => kind === "o" ? offerMsg(l) : priceMsg(l.name);
 
 /* الأيقونات والتدرجات المشتركة */
 document.body.insertAdjacentHTML("afterbegin", `
@@ -165,12 +190,19 @@ const page = document.body.dataset.page;
 const gridEl = $("#grid");
 let activeCat = "all";
 
-function cardHTML(l, i){
+function cardHTML(l, i, kind = "l"){
+  const o = kind === "o";
   return `
-  <article class="card" data-i="${i}">
-    <div class="thumb"><span class="tag">${esc(CATEGORIES[l.category] || "")}</span>${thumb(l)}</div>
+  <article class="card${o ? " offer" : ""}" data-i="${i}" data-kind="${kind}">
+    <div class="thumb">
+      <span class="tag">${esc(CATEGORIES[l.category] || "")}</span>
+      ${o ? `<span class="off" aria-label="خصم ${offPct(l)} بالمئة">-${offPct(l)}%</span>` : ""}
+      ${thumb(l)}
+      ${o ? `<span class="ribbon">🎁 ${esc(l.badge)}</span>` : ""}
+    </div>
     <div class="card-body">
       <h3><bdi>${esc(l.name)}</bdi></h3>
+      ${o ? `<div class="price-row"><span class="new">${money(l.newPrice)}</span><s class="old">${money(l.oldPrice)}</s></div>` : ""}
       <ul class="specs">
         <li>المعالج <b><bdi>${esc(l.cpu)}</bdi></b></li>
         <li>الرام <b><bdi>${esc(l.ram)}</bdi></b></li>
@@ -178,7 +210,7 @@ function cardHTML(l, i){
       </ul>
       <div class="card-actions">
         <button class="btn btn-outline" type="button" aria-label="تفاصيل ${esc(l.name)}">التفاصيل</button>
-        <a class="btn btn-wa" target="_blank" rel="noopener" href="${esc(waLink(priceMsg(l.name)))}">${waIcon} اطلب الآن عبر واتساب</a>
+        <a class="btn btn-wa" target="_blank" rel="noopener" href="${esc(waLink(msgFor(l, kind)))}">${waIcon} ${o ? "اطلب العرض عبر واتساب" : "اطلب الآن عبر واتساب"}</a>
       </div>
     </div>
   </article>`;
@@ -197,6 +229,12 @@ function renderLaptops(){
   gridEl.innerHTML = list.map(({l,i}) => cardHTML(l,i)).join("");
   $("#empty").hidden = list.length > 0;
   $("#count").textContent = `عدد الأجهزة المعروضة: ${list.length}`;
+}
+
+const offersEl = $("#offersGrid");
+if(offersEl){
+  try { offersEl.innerHTML = OFFERS.map((o,i) => cardHTML(o, i, "o")).join(""); }
+  catch(err){ console.error(err); }
 }
 
 try { renderLaptops(); }
@@ -219,8 +257,15 @@ if($("#chips")){
 const overlay = $("#overlay");
 let lastFocus = null;
 
-function openModal(l, opener){
+function openModal(l, opener, kind = "l"){
   lastFocus = opener;
+  const o = kind === "o";
+  const pb = $("#mPrice");
+  if(pb){
+    pb.hidden = !o;
+    pb.innerHTML = o ? `<span class="new">${money(l.newPrice)}</span> <s class="old">${money(l.oldPrice)}</s> <span class="off-pill">خصم ${offPct(l)}%</span><div class="gift">🎁 ${esc(l.badge)}</div>` : "";
+  }
+  if($("#mWaText")) $("#mWaText").textContent = o ? "اطلب العرض عبر واتساب" : "اسأل عن السعر عبر واتساب";
   $("#mTitle").textContent = l.name;
   $("#mSummary").textContent = l.summary;
   $("#mThumb").innerHTML = thumb(l);
@@ -228,7 +273,7 @@ function openModal(l, opener){
   $("#mNote").hidden = !l.note;
   const rows = [["المعالج",l.cpu],["الرام",l.ram],["الهارد",l.storage],["كرت الشاشة",l.gpu],["الشاشة",l.screen],["الحالة",l.condition],["الملحقات",l.extras]];
   $("#mSpecs").innerHTML = rows.map(([k,v]) => `<div class="row"><dt>${k}</dt><dd><bdi>${esc(v)}</bdi></dd></div>`).join("");
-  $("#mWa").href = waLink(priceMsg(l.name));
+  $("#mWa").href = waLink(msgFor(l, kind));
   overlay.classList.add("open");
   overlay.setAttribute("aria-hidden","false");
   document.body.classList.add("locked");
@@ -241,11 +286,13 @@ function closeModal(){
   document.body.classList.remove("locked");
   if(lastFocus) lastFocus.focus({preventScroll:true});
 }
-gridEl?.addEventListener("click", e => {
+[gridEl, offersEl].forEach(g => g?.addEventListener("click", e => {
   if(e.target.closest("a")) return;   // زر واتساب لا يفتح النافذة
   const card = e.target.closest(".card");
-  if(card) openModal(LAPTOPS[card.dataset.i], card.querySelector("button"));
-});
+  if(!card) return;
+  const kind = card.dataset.kind;
+  openModal((kind === "o" ? OFFERS : LAPTOPS)[card.dataset.i], card.querySelector("button"), kind);
+}));
 $("#close")?.addEventListener("click", closeModal);
 overlay?.addEventListener("click", e => { if(e.target === overlay) closeModal(); });
 
@@ -331,7 +378,7 @@ document.addEventListener("keydown", e => {
   }
 });
 
-const spy = page === "home" ? ["home","laptops","accessories","services","contact"].map(id => document.getElementById(id)).filter(Boolean) : [];
+const spy = page === "home" ? ["home","offers","laptops","accessories","services","contact"].map(id => document.getElementById(id)).filter(Boolean) : [];
 function onScroll(){
   header.classList.toggle("scrolled", scrollY > 20);
   $("#toTop").classList.toggle("show", scrollY > 500);
@@ -344,3 +391,70 @@ function onScroll(){
 addEventListener("scroll", onScroll, {passive:true});
 onScroll();
 $("#toTop").addEventListener("click", () => scrollTo({top:0, behavior:"smooth"}));
+
+/* ---------- 10) تساقط الثلج (خفيف ولا يعيق النقر) ---------- */
+(function snow(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const KEY = "pearl-snow";
+  let on = true;
+  try { on = localStorage.getItem(KEY) !== "off"; } catch {}
+
+  const canvas = document.createElement("canvas");
+  canvas.className = "snow-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+  if(!ctx) return;
+
+  const btn = document.createElement("button");
+  btn.className = "snow-toggle";
+  btn.type = "button";
+  btn.textContent = "❄";
+  document.body.appendChild(btn);
+
+  let W = 0, H = 0, flakes = [], raf = 0;
+  function resize(){
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(80, Math.round(W / 18));
+    while(flakes.length < n) flakes.push(make(true));
+    flakes.length = n;
+  }
+  function make(anywhere){
+    return { x:Math.random()*W, y:anywhere ? Math.random()*H : -8,
+             r:1+Math.random()*2.4, vy:.35+Math.random()*.9,
+             ph:Math.random()*6.28, a:.3+Math.random()*.5 };
+  }
+  function frame(){
+    ctx.clearRect(0, 0, W, H);
+    for(const f of flakes){
+      f.y += f.vy; f.ph += .012;
+      f.x += Math.sin(f.ph) * .35;
+      if(f.y > H + 6){ Object.assign(f, make(false)); }
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+      ctx.arc(f.x, f.y, f.r, 0, 6.283);
+      ctx.fill();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function apply(){
+    btn.setAttribute("aria-pressed", on);
+    btn.setAttribute("aria-label", on ? "إيقاف تساقط الثلج" : "تشغيل تساقط الثلج");
+    btn.title = btn.getAttribute("aria-label");
+    btn.classList.toggle("is-off", !on);
+    cancelAnimationFrame(raf);
+    if(on && !document.hidden) raf = requestAnimationFrame(frame);
+    else ctx.clearRect(0, 0, W, H);
+  }
+  btn.addEventListener("click", () => {
+    on = !on;
+    try { localStorage.setItem(KEY, on ? "on" : "off"); } catch {}
+    apply();
+  });
+  document.addEventListener("visibilitychange", apply);
+  addEventListener("resize", resize);
+  resize(); apply();
+})();

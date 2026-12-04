@@ -237,3 +237,48 @@ footer .slogan{font-size:1.05rem;margin-bottom:8px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* =========================================================
+   أجواء الكريسماس والأعياد
+   ========================================================= */
+:root{--gold:#e0b552;--gold2:#f6dc8f}
+.gold-text{color:var(--gold);text-shadow:0 0 22px rgba(224,181,82,.4)}
+
+/* الثلج */
+.snow-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+.snow-toggle{position:fixed;left:20px;bottom:24px;z-index:60;width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--gold);color:var(--gold2);font-size:1.3rem;transition:.25s}
+.snow-toggle:hover{box-shadow:0 0 18px rgba(224,181,82,.4)}
+.snow-toggle.is-off{opacity:.55;border-color:var(--line-soft);color:var(--muted)}
+
+/* أضواء الزينة تحت الهيدر */
+header::after{content:"";position:absolute;top:100%;left:0;right:0;height:18px;pointer-events:none;
+  background:
+    radial-gradient(circle at 15px 10px,#ff1e27 0 4px,transparent 5px),
+    radial-gradient(circle at 45px 10px,var(--gold2) 0 4px,transparent 5px),
+    radial-gradient(circle at 75px 10px,#fff 0 3.5px,transparent 4.5px),
+    radial-gradient(circle at 105px 10px,#ff1e27 0 4px,transparent 5px),
+    linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.2)) 0 3px/100% 1px no-repeat;
+  background-size:120px 18px,120px 18px,120px 18px,120px 18px,100% 18px;
+  background-repeat:repeat-x,repeat-x,repeat-x,repeat-x,no-repeat;
+  filter:drop-shadow(0 0 4px rgba(255,30,39,.7));animation:twinkle 2.6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+
+/* شارة العروض في الواجهة */
+.badge-gold{margin-inline-start:8px;border-color:rgba(224,181,82,.55);background:rgba(224,181,82,.12);color:var(--gold2);transition:.2s}
+.badge-gold:hover{background:rgba(224,181,82,.22);box-shadow:0 0 18px rgba(224,181,82,.3)}
+
+/* قسم العروض */
+#offers{background:radial-gradient(ellipse 70% 55% at 50% 0,rgba(224,181,82,.14),transparent 70%),radial-gradient(ellipse 60% 60% at 50% 100%,rgba(229,9,20,.2),transparent 70%),var(--bg);border-block:1px solid rgba(224,181,82,.28)}
+#offers .head h2{font-size:clamp(1.8rem,4vw,2.7rem)}
+#offers .head::after{background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.card.offer{border-color:rgba(224,181,82,.45)}
+.card.offer:hover{border-color:var(--gold);box-shadow:var(--shadow),0 0 28px rgba(224,181,82,.3)}
+.off{position:absolute;top:14px;left:14px;z-index:2;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;font-weight:800;font-size:.95rem;direction:ltr;box-shadow:0 0 18px rgba(255,30,39,.55);transform:rotate(-8deg)}
+.ribbon{position:absolute;inset:auto 0 0 0;z-index:2;text-align:center;padding:6px 10px;font-weight:800;font-size:.9rem;color:#2a1d04;background:linear-gradient(110deg,#b8892f,var(--gold2),#b8892f)}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.price-row .new,.price-box .new{color:var(--gold);font-weight:800;font-size:1.6rem;line-height:1.2}
+.price-row .old,.price-box .old{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red2);text-decoration-thickness:2px}
+.price-box{text-align:center;padding:12px;border:1px dashed rgba(224,181,82,.6);border-radius:14px;background:rgba(224,181,82,.07)}
+.price-box .off-pill{display:inline-block;margin-inline-start:6px;padding:1px 10px;border-radius:50px;background:var(--red);color:#fff;font-size:.82rem;font-weight:700}
+.price-box .gift{color:var(--gold2);font-size:.92rem;margin-top:4px}
+@media (max-width:520px){.snow-toggle{width:42px;height:42px;left:14px;bottom:18px}.off{width:48px;height:48px;font-size:.85rem}}

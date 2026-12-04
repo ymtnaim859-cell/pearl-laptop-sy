@@ -22,6 +22,7 @@
     </a>
     <ul class="links" id="links">
       <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#offers">العروض 🎄</a></li>
       <li><a href="#laptops">اللابتوبات</a></li>
       <li><a href="#accessories">الإكسسوارات</a></li>
       <li><a href="#services">الصيانة</a></li>
@@ -52,6 +53,7 @@
       <div class="hero-grid">
         <div>
           <span class="badge">📍 السويداء - الشارع المحوري</span>
+          <a class="badge badge-gold" href="#offers">🎄 عروض الكريسماس والأعياد</a>
           <h1>مركز <span class="red-text">اللؤلؤة</span><br>للابتوبات</h1>
           <p class="lead">بيع وصيانة أجهزة اللابتوب والإكسسوارات. اختر جهازك، اطّلع على مواصفاته، واسأل عن سعره عبر واتساب بضغطة واحدة.</p>
           <div class="cta">
@@ -76,6 +78,16 @@
       </div>
     </div>
   </div>
+
+  <section id="offers" aria-labelledby="offersTitle">
+    <div class="container">
+      <div class="head">
+        <h2 id="offersTitle"><span class="gold-text">عروضات الكريسماس والأعياد</span> 🎄</h2>
+        <p>خصومات خاصة لفترة محدودة مع هدايا مجانية، اضغط على العرض لعرض المواصفات الكاملة</p>
+      </div>
+      <div class="grid" id="offersGrid"></div>
+    </div>
+  </section>
 
   <section id="laptops" class="alt">
     <div class="container">
@@ -169,7 +181,8 @@
         <div class="thumb" id="mThumb"></div>
         <h3 id="mTitle" class="red-text"></h3>
         <p class="summary" id="mSummary"></p>
-        <a class="btn btn-wa" id="mWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> اسأل عن السعر عبر واتساب</a>
+        <div class="price-box" id="mPrice" hidden></div>
+        <a class="btn btn-wa" id="mWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> <span id="mWaText">اسأل عن السعر عبر واتساب</span></a>
         <a class="btn btn-outline" data-fb href="#"><svg><use href="#i-fb"/></svg> فيسبوك</a>
       </div>
       <div class="modal-info">
